@@ -387,7 +387,9 @@ p { margin: 0 0 12px; }
 .deriv-steps { list-style: none; margin: 0; padding: 12px 15px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .deriv-steps li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding-bottom: 9px; border-bottom: 1px dashed var(--line); font-size: 14.3px; }
 .deriv-steps li:last-child { padding-bottom: 0; border-bottom: 0; }
-.eq-line { display: block; font-family: var(--font-mono); font-size: 13.8px; font-weight: 700; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 7px 11px; overflow-x: auto; line-height: 1.55; }
+.eq-line { display: block; font-family: Georgia, 'Times New Roman', serif; font-size: 16px; font-weight: 700; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 9px 14px; line-height: 1.75; text-align: center; overflow-wrap: anywhere; }
+.eq-line sub, .f-expr sub, .eq-row sub { font-size: .68em; font-style: normal; }
+.eq-line sup, .f-expr sup, .eq-row sup { font-size: .68em; font-style: normal; }
 
 .callout { display: flex; gap: 11px; padding: 13px 15px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface); margin: 12px 0 16px; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
 .callout .co-ico { flex: 0 0 auto; font-size: 16px; line-height: 1.4; }
@@ -438,7 +440,9 @@ p { margin: 0 0 12px; }
 
 .formula-card { margin: 16px 0 20px; padding: 16px 18px; border-radius: 15px; background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 92%, var(--teal) 8%), var(--surface)); border: 1px solid color-mix(in srgb, var(--teal) 30%, var(--line)); box-shadow: var(--shadow-sm); }
 .formula-card .f-label { display: flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
-.formula-card .f-expr { font-family: var(--font-mono); font-size: clamp(14px, 1.6vw, 17px); font-weight: 700; color: var(--ink); line-height: 1.6; overflow-x: auto; padding: 2px 0; }
+.formula-card .f-expr { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(16.5px, 1.9vw, 20px); font-weight: 700; color: var(--ink); line-height: 1.75; padding: 2px 0; }
+.formula-card .f-expr .eq-row { display: block; text-align: center; padding: 8px 10px; overflow-wrap: anywhere; }
+.formula-card .f-expr .eq-row + .eq-row { border-top: 1px dashed var(--line); }
 .formula-card .f-note { margin-top: 8px; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
 .formula-card .f-note strong { color: var(--ink-2); }
 

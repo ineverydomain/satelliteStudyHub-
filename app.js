@@ -163,9 +163,22 @@
       <span class="vc-time">\u25b6 ${esc(v.t || '0:00')}</span>
     </a>`;
   }
+  function humanMath(html) {
+    let s = String(html == null ? '' : html);
+    s = s.replace(/√\[([^\]]*)\]/g, '√($1)');
+    s = s.replace(/_\{([^}]+)\}/g, '<sub>$1</sub>');
+    s = s.replace(/\^\(([^)]*)\)/g, '<sup>$1</sup>');
+    s = s.replace(/\^([A-Za-z0-9+\-\u2212]+)/g, '<sup>$1</sup>');
+    s = s.replace(/_([A-Za-z][A-Za-z0-9]*|[0-9]+)/g, '<sub>$1</sub>');
+    return s;
+  }
   function formulaCard(f) {
     if (!f) return '';
-    return `<div class="formula-card" id="formula"><div class="f-label">\u26a1 ${esc(f.label || 'Key formula to memorise')}</div><div class="f-expr">${f.expr}</div>${f.note ? `<div class="f-note">${f.note}</div>` : ''}</div>`;
+    const lines = String(f.expr || '').split(/\s*\u00b7\s*/).map((x) => x.trim()).filter(Boolean);
+    const exprHtml = lines.length > 1
+      ? lines.map((x) => `<div class="eq-row">${humanMath(esc(x))}</div>`).join('')
+      : `<div class="eq-row">${humanMath(f.expr)}</div>`;
+    return `<div class="formula-card" id="formula"><div class="f-label">\u26a1 ${esc(f.label || 'Key formula to memorise')}</div><div class="f-expr">${exprHtml}</div>${f.note ? `<div class="f-note">${f.note}</div>` : ''}</div>`;
   }
   function diagramList(t) {
     if (Array.isArray(t.diagrams) && t.diagrams.length) return t.diagrams;
@@ -451,6 +464,7 @@
     markBtn.addEventListener('click', doMark);
     if (sideMark) sideMark.addEventListener('click', doMark);
 
+    $$('.eq-line', VIEW).forEach((el) => { el.innerHTML = humanMath(el.innerHTML); });
     bindPyqToggles(VIEW);
     const allBtn = $('#toggleAllTopicPyq');
     if (allBtn) {

@@ -14,7 +14,7 @@ Every topic contains:
 
 Plus: PYQ Vault (filter by module/year, search, reveal-all), global search (`/`), light/dark theme, mark-as-studied progress (localStorage `sat.progress.v1`).
 
-## Content map (6 modules, 24 topics, 89 PYQs)
+## Content map (6 modules, 25 topics, 121 PYQs)
 
 | Module | Topics | Numerics / derivations drilled |
 |---|---|---|
